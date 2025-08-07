@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kopi Kenangan Bersama</title>
+    <style>
+        :root {
+  --primary: #868686;
+  --bg: #684517f6;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  outline: none;
+  border: none;
+  text-decoration: none;
+}
+
+body {
+  font-family: "poppins", sans-serif;
+  background-color: var(--bg);
+  color: #ffffff;
+  min-height: 2000px;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.4rem 7%;
+  background-color: transparent;
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid #644d37;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+}
+
+.navbar .navbar-logo {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.navbar .navbar-logo span {
+  color: var(--primary);
+  font-style: italic;
+}
+
+.navbar .navbar-nav a {
+  color: #fff;
+  display: inline-block;
+  font-size: 1.4rem;
+  margin: 0 1rem;
+}
+
+.navbar .navbar-nav a:hover {
+  color: var(--primary);
+}
+
+.navbar.navbar-nav a::after {
+  content: "";
+  display: block;
+  padding-bottom: 0.5rem;
+  border-bottom: 0.1rem solid var(--primary);
+  transform: scaleX(0);
+  transition: 0.2s linear;
+}
+
+.navbar.navbar-a:hover::after {
+  transform: scaleX(0.5);
+}
+
+.navbar.navbar-extra a {
+  color: #ffffff;
+  margin: 0 0.5rem;
+}
+
+.navbar.navbar-extra .navbar.navbar-a:hover {
+  color: var(--primary);
+}
+
+#hambuger-menu {
+  display: none;
+}
+
+/* Hero Sections */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background-image: url("junho-awdfe8zXrmQ-unsplash.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.hero::after {
+  content: "";
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 30%;
+  bottom: 0;
+  background: linear-gradient(
+    0deg,
+    rgba(1, 1, 3) 8% rgba(255, 255, 255, 0) 50%
+  );
+}
+
+.hero .content {
+  padding: 1.4rem 7%;
+  max-width: 60rem;
+}
+
+.hero .content h1 {
+  font-size: 5em;
+  color: #fff;
+  text-shadow: 1px 1px 3px rgba(1, 1, 3 0.5);
+  line-height: 1.2;
+}
+
+.hero .content h1 span {
+  color: var(--primary);
+}
+
+.hero .content p {
+  font-size: 1.6rem;
+  margin-top: 1rem;
+  line-height: 1.4;
+  font-weight: 100;
+  text-shadow: 1px 1px 3px rgba(1, 1, 3 0.5);
+  mix-blend-mode: difference;
+}
+
+.hero .content .cta {
+  margin-top: 1rem;
+  display: inline-block;
+  padding: 1rem 3rem;
+  font-size: 1.4rem;
+  color: #fff;
+  background-color: var(--primary);
+  border-radius: 0.5rem;
+  box-shadow: 1px 1px 3px rgba(1, 1, 3 0.5);
+}
+
+/* Section Styling */
+section {
+  padding: 6rem 7%;
+}
+
+section h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 3rem;
+}
+
+section h2 span {
+  color: var(--primary);
+}
+
+/* About Section */
+.about .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.about .about-img {
+  flex: 1 1 40rem;
+}
+
+.about .about-img img {
+  width: 100%;
+  border-radius: 1rem;
+}
+
+.about .content {
+  flex: 1 1 40rem;
+  padding: 0.5rem;
+}
+
+.about .content h3 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.about .content p {
+  margin-bottom: 1rem;
+  line-height: 1.6;
+  color: #ccc;
+}
+
+/* Menu Section */
+.menu .row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.menu-card {
+  background-color: #1a1a1a;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+  text-align: center;
+  padding: 1rem;
+  max-width: 18rem;
+}
+
+.menu-card-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.menu-card-title {
+  font-size: 1.3rem;
+  margin: 0.5rem 0;
+}
+
+.menu-card-price {
+  color: var(--primary);
+  font-weight: bold;
+}
+
+/* Testimonials Section */
+.testimonials .testimonial-slider {
+  padding: 2rem 0;
+}
+
+.testimonial-card {
+  background-color: #1f1f1f;
+  padding: 2rem;
+  border-radius: 1rem;
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.testimonial-card img {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 1rem;
+}
+
+.testimonial-card p {
+  font-style: italic;
+  margin-bottom: 1rem;
+}
+
+.testimonial-card h3 {
+  font-weight: 600;
+  color: var(--primary);
+}
+
+/* Gallery Section */
+.gallery .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.gallery-card {
+  flex: 1 1 15rem;
+  overflow: hidden;
+  border-radius: 1rem;
+}
+
+.gallery-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: 0.3s;
+}
+
+.gallery-card img:hover {
+  transform: scale(1.1);
+}
+
+/* Contact Section */
+.contact .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.contact .map {
+  flex: 1 1 40rem;
+  width: 100%;
+  height: 300px;
+  border: 0;
+  border-radius: 1rem;
+}
+
+.contact form {
+  flex: 1 1 40rem;
+}
+
+.contact .input-group {
+  display: flex;
+  align-items: center;
+  background-color: #222;
+  padding: 1rem;
+  margin: 1rem 0;
+  border-radius: 0.5rem;
+}
+
+.contact .input-group i {
+  margin-right: 1rem;
+  color: var(--primary);
+}
+
+.contact .input-group input {
+  width: 100%;
+  border: none;
+  background: none;
+  color: white;
+  outline: none;
+  font-size: 1rem;
+}
+
+.contact .btn {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 0.5rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Footer */
+footer {
+  background-color: #111;
+  text-align: center;
+  padding: 2rem 1rem;
+  margin-top: 3rem;
+  border-top: 1px solid #333;
+}
+
+footer .socials a {
+  color: var(--text);
+  margin: 0 1rem;
+  font-size: 1.5rem;
+}
+
+footer .credit {
+  margin-top: 1rem;
+  font-size: 1rem;
+}
+
+footer .credit a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  html {
+    font-size: 90%;
+  }
+
+  .navbar .navbar-nav {
+    display: none;
+  }
+
+  .navbar .navbar-nav.active {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: #111;
+    width: 100%;
+    padding: 1rem 0;
+    z-index: 999;
+  }
+
+  .navbar .navbar-nav a {
+    margin: 1rem;
+    text-align: center;
+  }
+
+  .about .row,
+  .contact .row {
+    flex-direction: column;
+  }
+}
+    </style>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    
+    Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+     <!-- My style -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  
+  <body>
+
+    <!-- Navbar Strat-->
+     <nav class="navbar">
+        <a href="#"class="navbar-logo">kenangan<span>bersama</span>.</a>
+
+        <div class="navbar-nav">
+            <a href="#home">Home</a>
+            <a href="#abaut">Tentang Kami</a>
+            <a href="#menu">Menu</a>
+            <a href="#contact">kontak</a>
+        </div>
+
+        <div class="Navbar-extra">
+            <a href="#" id="search"><i data-feather="search"></i></a>
+            <a href="#" id="shopping-bag"><i data-feather="shopping-bag"></i></a>
+            <a href="#" id="hamburger-menu"><i data-feather="menu"></i></a>
+        </div>
+
+     </nav>
+    <!-- Navbar End-->
+
+    <!-- Hero Section start -->
+     <section class="hero" id="home">
+      <main class="content">
+        <h1>Mari Nikmati Secangkir <span>kopi</h1>
+          <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ipsam, quas.</p>
+          <a href="#" class="cta">Beli Sekarang</a>
+      </main>
+     </section>
+    <!-- Hero Section end -->
+
+    <!-- About Section start-->
+    <section id="abaut" class="abaut">
+      <h2><span>Tentang</span> Kami</h2>
+
+      <div class="row">
+        <div class="about-img">
+          <img src="yves-scheuber-1CX1qUVMq_4-unsplash.jpg" width="1000" alt="Tentang Kami">
+        </div>
+      </div>
+    </section>
+    <!-- About Section end-->
+
+    <!-- Menu Section Start -->
+  <section class="menu" id="menu">
+    <h2><span>Menu</span> Kami</h2>
+    <p>Pilihan menu andalan kami yang siap memanjakan lidahmu.</p>
+    <div class="row">
+
+     <!-- Repeat for each menu item -->
+      <div class="menu-card">
+        <img src="tabitha-turner-9kmc91fYHwE-unsplash.jpg" alt="Espresso" class="menu-card-img" />
+        <h3 class="menu-card-title">- MOCCHALATTE -</h3>
+        <p class="menu-card-price">IDR 14K</p>
+      </div>
+      <!-- Tambahkan lebih banyak .menu-card sesuai kebutuhan -->
+    </div>
+  </section>
+  <!-- Menu Section End -->
+
+  <!-- Testimonials Section Start -->
+  <section class="testimonials" id="testimonials">
+    <h2><span>Testimoni</span> Pelanggan</h2>
+    <div class="swiper testimonial-slider">
+      <div class="swiper-wrapper">
+        <!-- Testimoni 1 -->
+        <div class="swiper-slide">
+          <div class="testimonial-card">
+            <img src="tabitha-turner-9kmc91fYHwE-unsplash.jpg" alt="Customer 1" />
+            <p>Kopinya enak banget, tempatnya sangat GEN Z abiesss!</p>
+            <h3></h3>
+          </div>
+        </div>Dewi Ratnasari
+          <!-- Testimoni lainnya -->
+      </div>
+      <div class="swiper-pagination"></div>
+    </div>
+  </section>
+  <!-- Testimonials Section End -->
+
+  <!-- Gallery Section Start -->
+  <section class="gallery" id="gallery">
+    <h2><span>Galeri</span> Kami</h2>
+    <div class="row">
+      <div class="gallery-card">
+        <img src="nathan-dumlao-ulPd2UCwZYk-unsplash.jpg" alt="Galeri 1" />
+      </div>
+      <!-- Tambah galeri lainnya -->
+    </div>
+  </section>
+  <!-- Gallery Section End -->
+
+  <!-- Contact Section Start -->
+  <section class="contact" id="contact">
+    <h2><span>Kontak</span> Kami</h2>
+    <p>Hubungi kami untuk pertanyaan lainnya atau pemesenan.</p>
+    <div class="row">
+      <iframe class="map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3957.835567218451!2d112.73651295083312!3d-7.259547185184879!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd7f95d6c265939%3A0x4d0c06ff7b7a8ec1!2sJl.%20Tunjungan%2C%20Surabaya%2C%20Jawa%20Timur!5e0!3m2!1sid!2sid!4v1753931925964!5m2!1sid!2sid" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe> JL. GUNUNG SARI I TREM></iframe>
+      <form action="">
+        <div class="input-group">
+          <i data-feather="user"></i>
+          <input type="text" placeholder="Nama" />
+        </div>
+        <div class="input-group">
+          <i data-feather="mail"></i>
+          <input type="email" placeholder="Email" />
+        </div>
+        <div class="input-group">
+          <i data-feather="message-square"></i>
+          <input type="text" placeholder="Pesan" />
+        </div>
+        <button type="submit" class="btn">Kirim Pesan</button>
+      </form>
+    </div>
+  </section>
+  <!-- Contact Section End -->
+
+  <!-- Footer Start -->
+  <footer>
+    <div class="socials">
+      <a href="#"><i data-feather="instagram"></i></a>
+      <a href="#"><i data-feather="twitter"></i></a>
+      <a href="#"><i data-feather="facebook"></i></a>
+    </div>
+    <div class="credit">
+      <p>Created by <a href="#"> Dicky Dwi </a> | &copy; 2025</p>
+    </div>
+  </footer>
+  <!-- Footer End -->
+
+  <!-- Feather Icons -->
+  <script>feather.replace();</script>
+
+  <!-- Swiper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <!-- My Script -->
+  <script>
+    // Toggle class active
+const navbarNav = document.querySelector ('.navbar-nav');
+// ketika hamburger menu diklik//
+document.querySelector('#hamburger-menu').onclick = () => {
+    navbarNav.classList.toggle('active');
+};
+
+//Klik di luar sidebar untuk menhilangkan nav
+const hamburger = document.querySelector('#hamburger-menu');
+
+document.addEventListener('click', function(e) {
+    if(!hamburger.contains(e.target) && !navbarNav.contains(e.target)) {
+        navbarNav.classList.remove('active');
+    }
+})
+  </script>
+
+</body>
+</html>
